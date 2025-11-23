@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fruit Lens — Scanner</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- TensorFlow.js + MobileNet -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+</head>
+<body>
+  <!-- App container -->
+  <div id="app">
+
+    <!-- WELCOME SCREEN -->
+    <main id="welcome" class="screen active">
+      <div class="glass card welcome-card">
+        <h1>Fruit Lens</h1>
+        <p class="lead">Identify fruits instantly. Clean, fast, and offline-capable.</p>
+        <div class="theme-swatch">
+          <span class="swatch main"></span>
+          <span class="swatch accent"></span>
+          <span class="swatch light"></span>
+        </div>
+
+        <div class="btn-row">
+          <button id="start-btn" class="btn primary">Start to Scan</button>
+          <button id="mylist-btn" class="btn ghost">My List (<span id="mylist-count">0</span>)</button>
+        </div>
+
+      </div>
+    </main>
+
+ 
+
+    <!-- SCANNER SCREEN -->
+    <section id="scanner" class="screen">
+      <div class="scanner-wrap">
+        <video id="camera" autoplay playsinline muted></video>
+
+        <!-- HUD overlay (glass frame + scanning animation) -->
+        <div class="hud">
+          <div class="frame">
+            <div class="scan-line"></div>
+          </div>
+          <div class="scanner-label">Scanning...</div>
+          <button id="back-welcome" class="btn ghost small">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN (card) -->
+    <section id="result" class="screen">
+      <div class="glass card result-card">
+        <div class="result-left">
+          <img id="result-thumb" alt="fruit thumbnail" />
+        </div>
+        <div class="result-right">
+          <h2 id="fruit-name">Fruit</h2>
+          <p id="fruit-desc">Short description about the fruit will go here.</p>
+
+          <div class="meta-row">
+            <button id="add-list" class="btn primary">Add to My List</button>
+            <button id="ok-btn" class="btn ghost">OK</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY LIST SCREEN -->
+    <section id="mylist" class="screen">
+      <div class="glass card list-card">
+        <div class="list-header">
+          <h2>My Fruits</h2>
+          <div>
+            <button id="clear-list" class="btn ghost small">Clear All</button>
+            <button id="close-list" class="btn primary small">Back</button>
+          </div>
+        </div>
+        <div id="items" class="items"></div>
+        <p id="empty-note" class="muted">No saved fruits yet.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Hidden canvas for capturing thumbnails -->
+  <canvas id="thumbCanvas" style="display:none;"></canvas>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

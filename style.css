@@ -1,0 +1,105 @@
+:root{
+  --bg: #f6fbf8;            /* soft white */
+  --glass: rgba(255,255,255,0.6);
+  --main: #1fa65a;          /* primary green */
+  --accent: #b7e6c6;        /* lighter green */
+  --muted: #6c7a73;
+  --shadow: rgba(31,166,90,0.18);
+  --glass-blur: 10px;
+  --card-radius: 14px;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background: linear-gradient(180deg, #eaf7ed 0%, #f6fbf8 100%);
+  color:#123; 
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* App container */
+#app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+
+/* Screen handling */
+.screen{display:none; width:100%; max-width:900px}
+.screen.active{display:block}
+
+/* Glass card */
+.glass{
+  background:var(--glass);
+  border-radius:var(--card-radius);
+  box-shadow: 0 8px 30px var(--shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255,255,255,0.7);
+}
+
+/* Generic card */
+.card{padding:22px;}
+
+/* Welcome card specifics */
+.welcome-card{max-width:520px;margin:0 auto;text-align:center}
+.welcome-card h1{margin:6px 0 6px;font-size:34px;color:var(--main)}
+.lead{margin:0 0 18px;color:var(--muted)}
+.theme-swatch{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.swatch{width:34px;height:34px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,0.06)}
+.swatch.main{background:var(--main)}
+.swatch.accent{background:var(--accent)}
+.swatch.light{background:linear-gradient(180deg,#ffffff,#f0fff6)}
+
+/* Buttons */
+.btn{border:0;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;transition:all .22s;box-shadow:none}
+.btn.primary{background:var(--main);color:white}
+.btn.ghost{background:transparent;color:var(--main);border:1px solid rgba(31,166,90,0.12)}
+.btn.small{padding:6px 10px;border-radius:8px;font-size:13px}
+.btn-row{display:flex;gap:12px;justify-content:center;margin-top:14px}
+
+/* Hint text */
+.hint{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.active{display:flex}
+.modal-card{max-width:520px;padding:18px;text-align:left}
+
+/* Scanner */
+.scanner-wrap{position:relative;border-radius:14px;overflow:hidden;max-width:720px;height:70vh;background:#000}
+#camera{width:100%;height:100%;object-fit:cover;display:block}
+
+/* HUD overlay */
+.hud{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px}
+.frame{position:relative;width:88%;height:56%;border-radius:12px;border:2px solid rgba(255,255,255,0.12);overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+.scan-line{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(183,230,198,.95),transparent);animation:scan 2s linear infinite}
+@keyframes scan {0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+.scanner-label{color:white;background:rgba(0,0,0,0.35);padding:6px 10px;border-radius:999px;font-weight:600;backdrop-filter:blur(6px)}
+.hud .btn{align-self:flex-end}
+
+/* Result card */
+.result-card{display:flex;gap:18px;align-items:center;max-width:800px}
+.result-left img{width:180px;height:180px;border-radius:12px;object-fit:cover;border:1px solid rgba(0,0,0,0.06)}
+.result-right{flex:1}
+.result-right h2{margin:0 0 10px;color:var(--main)}
+.meta-row{display:flex;gap:12px;margin-top:12px}
+
+/* My list */
+.list-card{max-width:900px}
+.list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.55));box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.item img{width:62px;height:62px;border-radius:8px;object-fit:cover}
+.item .meta{flex:1}
+.item .meta h4{margin:0 0 4px}
+.item .meta p{margin:0;color:var(--muted);font-size:13px}
+
+/* Empty note */
+.muted{color:var(--muted);text-align:center;margin-top:12px}
+
+/* Small responsive tweaks */
+@media (max-width:720px){
+  .result-card{flex-direction:column;align-items:center}
+  .result-left img{width:150px;height:150px}
+}
+
